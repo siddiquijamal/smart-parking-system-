@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment | Smart Parking</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f172a, #020617);
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .payment-card {
+            background: #111827;
+            width: 420px;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+        }
+
+        .payment-card h2 {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .payment-card p.subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: #9ca3af;
+            margin-bottom: 25px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .info-row span {
+            color: #9ca3af;
+        }
+
+        .divider {
+            height: 1px;
+            background: #1f2937;
+            margin: 20px 0;
+        }
+
+        .total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .total span {
+            color: #22c55e;
+        }
+
+        .pay-btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .pay-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .secure {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+
+<div class="payment-card">
+    <h2>Confirm & Pay</h2>
+    <p class="subtitle">Smart Parking Reservation</p>
+
+    <div class="info-row">
+        <span>Vehicle Number</span>
+        <strong>{{ reservation.vehicle_number }}</strong>
+    </div>
+
+    <div class="info-row">
+        <span>Parking Slot</span>
+        <strong>{{ reservation.slot.slot_number }}</strong>
+    </div>
+
+    <div class="info-row">
+        <span>Start Time</span>
+        <strong>{{ reservation.start_time }}</strong>
+    </div>
+
+    <div class="info-row">
+        <span>End Time</span>
+        <strong>{{ reservation.end_time }}</strong>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="total">
+        <span>Total Fee</span>
+        <span>₹ {{ fee }}</span>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="pay-btn">
+            Pay & Confirm Reservation
+        </button>
+    </form>
+
+    <div class="secure">
+        🔒 Secure Payment • Powered by Smart Parking
+    </div>
+</div>
+
+</body>
+</html>

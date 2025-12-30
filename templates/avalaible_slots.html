@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Smart Parking System</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+<header class="navbar">
+  <div class="nav-left">
+    <span class="logo">🚗</span>
+    <h1>Smart Parking</h1>
+  </div>
+
+  <nav class="nav-links">
+    <a href="#" class="active">Dashboard</a>
+    <a href="{% url 'reservationpage' %}">Reservations</a>
+    <a href="#">Reports</a>
+    <a href="{% url 'loginpage' %}">Logout</a>
+  </nav>
+</header>
+
+<div class="container">
+
+<div class="card-container">
+<div class="card">
+<h3>Total Slots</h3>
+<p>50</p>
+</div>
+<div class="card">
+<h3>Available</h3>
+<p>28</p>
+</div>
+<div class="card">
+<h3>Occupied</h3>
+<p>17</p>
+</div>
+<div class="card">
+<h3>Reserved</h3>
+<p>5</p>
+</div>
+</div>
+
+<div class="parking-section">
+
+<div class="parking-grid">
+<h2>Parking Slots</h2>
+<div class="slots">
+<div class="slot available">A1</div>
+<div class="slot occupied">A2</div>
+<div class="slot reserved">A3</div>
+<div class="slot available">A4</div>
+<div class="slot occupied">A5</div>
+<div class="slot available">B1</div>
+<div class="slot available">B2</div>
+<div class="slot reserved">B3</div>
+<div class="slot occupied">B4</div>
+<div class="slot available">B5</div>
+</div>
+</div>
+
+<div class="reservation">
+<h2>Reserve Slot</h2>
+<form>
+<input type="text" placeholder="Vehicle Number">
+<select>
+<option>Select Slot</option>
+<option>A1</option>
+<option>A2</option>
+<option>A3</option>
+<option>A4</option>
+<option>A5</option>
+<option>B1</option>
+<option>B2</option>
+<option>B3</option>
+<option>B4</option>
+<option>B5</option>
+</select>
+<a href="{% url 'reservationpage' %}">
+    <button type="button">Reserve Now</button>
+</a>
+</form>
+</div>
+
+</div>
+</div>
+
+<footer>
+© 2025 Smart Parking System
+</footer>
+
+</body>
+</html>
